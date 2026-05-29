@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>作品详情 - 设计师个人网站</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" href="images/logo1.png" type="image/png">
+    <style>
+        :root {
+            --primary-color: #1E40AF;
+            --primary-dark: #1E3A8A;
+            --text-dark: #1F2937;
+            --text-gray: #6B7280;
+            --border-radius: 24px;
+            --border-radius-sm: 12px;
+            --shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+
+        .detail-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e3f2fd 100%);
+            padding: 100px 2rem 2rem;
+        }
+
+        .detail-header-nav {
+            max-width: 1400px;
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: var(--border-radius-sm);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 0.95rem;
+        }
+
+        .back-button:hover {
+            background: var(--primary-dark);
+            transform: translateX(-5px);
+        }
+
+        .detail-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            display: flex;
+            min-height: calc(100vh - 160px);
+        }
+
+        .detail-image-section {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .detail-image-section img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            border-radius: 16px;
+        }
+
+        .video-wrapper {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .video-wrapper:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .video-wrapper video {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            background: #000;
+            margin-bottom: 1rem;
+        }
+
+        .video-wrapper iframe {
+            width: 100%;
+            height: 500px;
+            border-radius: 12px;
+            border: none;
+            margin-bottom: 1rem;
+        }
+
+        .video-description {
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 8px;
+        }
+
+        .video-desc-text {
+            font-size: 1rem;
+            color: #374151;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            line-height: 1.5;
+        }
+
+        .video-background {
+            font-size: 0.9rem;
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        .detail-info-section {
+            width: 400px;
+            background: rgba(255, 255, 255, 0.98);
+            padding: 2rem;
+            overflow-y: auto;
+            border-left: 1px solid #e5e7eb;
+        }
+
+        .detail-info-header {
+            margin-bottom: 2rem;
+        }
+
+        .work-category {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: rgba(30, 136, 229, 0.1);
+            color: var(--primary-color);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .detail-info-header h2 {
+            font-size: 1.8rem;
+            color: var(--text-dark);
+            margin: 1rem 0;
+        }
+
+        .theme-tags {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .detail-section {
+            margin-bottom: 2rem;
+        }
+
+        .detail-section h3 {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .detail-section h3 i {
+            color: var(--primary-color);
+        }
+
+        .detail-section p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 900px) {
+            .detail-container {
+                flex-direction: column;
+            }
+
+            .detail-image-section {
+                height: 50vh;
+                padding: 1rem;
+            }
+
+            .detail-info-section {
+                width: 100%;
+                border-left: none;
+                border-top: 1px solid #e5e7eb;
+            }
+
+            .video-wrapper iframe {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="detail-page">
+        <div class="detail-header-nav">
+            <button class="back-button" onclick="goBack()">
+                <i class="fas fa-arrow-left"></i>
+                返回作品列表
+            </button>
+        </div>
+
+        <div class="detail-container">
+            <div class="detail-image-section" id="detailImageSection">
+            </div>
+            <div class="detail-info-section">
+                <div class="detail-info-header">
+                    <span id="detailCategory" class="work-category"></span>
+                    <h2 id="detailTitle"></h2>
+                    <p id="detailTheme" class="theme-tags"></p>
+                </div>
+                <div class="detail-section">
+                    <h3><i class="fas fa-eye"></i> 作品展示</h3>
+                    <p id="detailDisplay"></p>
+                </div>
+                <div class="detail-section">
+                    <h3><i class="fas fa-file-text"></i> 作品介绍</h3>
+                    <p id="detailDescription"></p>
+                </div>
+                <div class="detail-section">
+                    <h3><i class="fas fa-palette"></i> 作品分类</h3>
+                    <p id="detailCategoryText"></p>
+                </div>
+                <div class="detail-section">
+                    <h3><i class="fas fa-lightbulb"></i> 设计思路</h3>
+                    <p id="detailDesignIdea"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const workData = [
+            {
+                id: 1,
+                title: '企业品牌升级',
+                category: '品牌设计',
+                theme: '品牌VI · Logo设计 · 视觉识别',
+                image: 'images/zuopin-neirong-1.jpg',
+                display: '品牌全案设计，包含标志、标准色、标准字体及应用规范',
+                description: '本次品牌升级项目涵盖了企业标志设计、视觉识别系统规范、应用物料设计等多个方面。通过深入了解企业核心价值观和目标受众，打造了一套现代、专业且具有辨识度的品牌形象。',
+                designIdea: '以企业核心业务为出发点，采用简洁现代的设计语言，通过几何图形构建品牌视觉体系，传达专业、可信、创新的品牌调性。色彩上选择稳重的蓝色系作为主色调，搭配活力橙色作为点缀。'
+            },
+            {
+                id: 2,
+                title: '电商APP设计',
+                category: 'UI设计',
+                theme: '用户体验 · 交互设计 · 界面设计',
+                image: 'images/zuopin-neirong-2.jpg',
+                display: '移动端电商应用，包含首页、商品详情、购物车、个人中心等页面',
+                description: '为电商平台设计的移动端应用界面，注重用户体验和视觉美感。通过简洁的界面设计和流畅的交互体验，提升用户购物体验和转化率。',
+                designIdea: '采用卡片式设计语言，突出商品展示。色彩上使用品牌主色调，搭配辅助色彩营造购物氛围。交互上注重操作便捷性，减少用户操作步骤，提升购物效率。'
+            },
+            {
+                id: 3,
+                title: '活动海报系列',
+                category: '平面设计',
+                theme: '视觉传达 · 品牌宣传 · 活动推广',
+                image: 'images/zuopin-neirong-3.jpg',
+                display: '企业年度活动系列海报，包含主视觉及延展设计',
+                description: '为企业年度活动设计的系列海报，通过统一的视觉语言传达活动主题。海报设计注重视觉冲击力和信息传达的平衡，确保在多种场景下都能有效吸引目标受众。',
+                designIdea: '以活动主题为核心，运用大胆的色彩和简洁的图形元素。排版上注重层次感和可读性，通过对比和留白增强视觉冲击力。系列海报保持统一的视觉风格，同时各有特色。'
+            },
+            {
+                id: 4,
+                title: '化妆品包装',
+                category: '包装设计',
+                theme: '产品包装 · 品牌形象 · 材质工艺',
+                image: 'images/zuopin-neirong-4.jpg',
+                display: '高端化妆品系列包装，包含瓶身设计及外盒包装',
+                description: '高端化妆品包装设计，注重细节和质感表现。通过精致的工艺和优雅的视觉设计，传达产品的高端品质感，增强品牌溢价能力。',
+                designIdea: '采用极简设计风格，以优雅的曲线和纯净的色彩传达产品的高端定位。材质上选择磨砂玻璃和烫金工艺，提升产品的触感和视觉质感。'
+            },
+            {
+                id: 5,
+                title: '企业官网改版',
+                category: '网页设计',
+                theme: '响应式 · 品牌展示 · 用户体验',
+                image: 'images/zuopin-neirong-5.jpg',
+                display: '金融企业官方网站，包含首页、产品介绍、关于我们等页面',
+                description: '企业官网改版项目，采用现代化设计语言，打造专业、可信的品牌形象。网站采用响应式设计，确保在各种设备上都有良好的浏览体验。',
+                designIdea: '以金融行业特性为基础，采用稳重的蓝色主调。通过模块化设计提升内容可读性，优化信息架构，让用户能够快速找到所需信息。'
+            },
+            {
+                id: 6,
+                title: 'AI视频创作',
+                category: 'AI视频',
+                theme: 'AI生成 · 视频内容 · 创意表达',
+                image: 'images/zuopin-neirong-6.jpg',
+                display: 'AI生成视频内容，应用于品牌宣传及社交媒体',
+                description: '利用AI技术生成的创意视频内容，结合品牌调性打造独特的视觉体验。视频内容生动有趣，能够有效吸引用户注意力，提升品牌曝光度。',
+                designIdea: '探索AI创作的无限可能，将品牌元素与AI生成技术相结合。通过参数调优和创意指导，让AI成为创意表达的新工具，创造出独特而引人入胜的视频内容。',
+                isVideo: true,
+                videos: [
+                    {
+                        src: 'images/video-1.mp4',
+                        description: '品牌宣传视频 - 利用AI技术生成的动态视觉内容，展现品牌年轻活力',
+                        background: '创作背景：为品牌周年庆活动制作的宣传视频，采用AI生成技术，将品牌元素与动态效果相结合，创造出独特的视觉体验。视频时长30秒，适用于社交媒体传播。'
+                    },
+                    {
+                        src: 'images/video-2.mp4',
+                        description: '产品展示视频 - AI驱动的产品演示，突出产品核心卖点',
+                        background: '创作背景：针对新产品发布制作的演示视频，通过AI技术将产品功能可视化，让用户更直观地了解产品特点。视频时长45秒，适用于官网和电商平台。'
+                    },
+                    {
+                        type: 'iframe',
+                        src: 'https://player.bilibili.com/player.html?isOutside=true&aid=116448760437438&bvid=BV17jo4B1E8L&cid=37726847389&p=1',
+                        description: 'AI创意视频 - 展示AI技术在创意视频制作中的应用',
+                        background: '创作背景：探索AI技术在创意视频制作中的无限可能，通过B站平台展示AI生成视频的创意过程和最终效果。视频展示了从概念到成品的完整创作流程，体现了技术与艺术的完美结合。'
+                    }
+                ]
+            }
+        ];
+
+        function getWorkIdFromUrl() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('id');
+        }
+
+        function goBack() {
+            window.location.href = 'index.html#works';
+        }
+
+        function loadWorkDetail() {
+            console.log('开始加载作品详情...');
+            const workId = getWorkIdFromUrl();
+            console.log('作品ID:', workId);
+            
+            const work = workData.find(w => w.id === parseInt(workId));
+            console.log('找到作品:', work);
+            
+            if (work) {
+                const detailImageSection = document.getElementById('detailImageSection');
+                detailImageSection.innerHTML = '';
+                
+                if (work.isVideo && work.videos && work.videos.length > 0) {
+                    console.log('开始加载视频...');
+                    work.videos.forEach((video, index) => {
+                        console.log(`加载视频 ${index + 1}:`, video);
+                        
+                        const videoWrapper = document.createElement('div');
+                        videoWrapper.className = 'video-wrapper';
+                        
+                        let videoElement;
+                        if (video.type === 'iframe') {
+                            videoElement = document.createElement('iframe');
+                            videoElement.src = video.src;
+                            videoElement.setAttribute('scrolling', 'no');
+                            videoElement.setAttribute('frameborder', '0');
+                            videoElement.setAttribute('framespacing', '0');
+                            videoElement.setAttribute('allowfullscreen', 'true');
+                        } else {
+                            videoElement = document.createElement('video');
+                            videoElement.src = video.src;
+                            videoElement.controls = true;
+                            videoElement.autoplay = false;
+                            videoElement.loop = false;
+                        }
+                        
+                        const videoDescription = document.createElement('div');
+                        videoDescription.className = 'video-description';
+                        videoDescription.innerHTML = `
+                            <p class="video-desc-text">${video.description}</p>
+                            <p class="video-background">${video.background}</p>
+                        `;
+                        
+                        videoWrapper.appendChild(videoElement);
+                        videoWrapper.appendChild(videoDescription);
+                        detailImageSection.appendChild(videoWrapper);
+                    });
+                } else {
+                    console.log('加载图片...');
+                    const img = document.createElement('img');
+                    img.src = work.image;
+                    img.alt = '作品详情';
+                    detailImageSection.appendChild(img);
+                }
+                
+                document.getElementById('detailTitle').textContent = work.title;
+                document.getElementById('detailTheme').textContent = work.theme;
+                document.getElementById('detailCategory').textContent = work.category;
+                document.getElementById('detailDisplay').textContent = work.display;
+                document.getElementById('detailDescription').textContent = work.description;
+                document.getElementById('detailCategoryText').textContent = work.category;
+                document.getElementById('detailDesignIdea').textContent = work.designIdea;
+            } else {
+                document.querySelector('.detail-container').innerHTML = '<p style="padding: 2rem; text-align: center;">作品未找到</p>';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadWorkDetail);
+    </script>
+</body>
+</html>
